@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handball – MTV Rheinwacht Dinslaken</title>
+  <meta name="description" content="Die Handballabteilung des MTV Rheinwacht Dinslaken: Mannschaften, Trainingszeiten, Spielplan und Kontakt.">
+  <style>
+    /* ===== Vereinsfarben: hier anpassen ===== */
+    :root {
+      --primary: #0b3d91;      /* Hauptfarbe */
+      --primary-dark: #072a66;
+      --accent: #f2b705;       /* Akzentfarbe */
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1b1f24;
+      --muted: #5b6470;
+      --border: #e2e5ea;
+      --radius: 12px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--primary); }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Platzhalter: alles mit dieser Markierung muss noch ausgefüllt werden */
+    .ph {
+      background: #fff4cc;
+      border: 1px dashed #c99a00;
+      border-radius: 4px;
+      padding: 0 4px;
+      color: #6b5200;
+    }
+
+    /* ===== Kopfzeile ===== */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #fff; color: var(--primary);
+      display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    }
+    .brand small { display: block; font-weight: 400; opacity: .8; font-size: 12px; line-height: 1.2; }
+    .brand span { line-height: 1.2; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+    nav a {
+      color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px;
+      font-size: 15px; display: block;
+    }
+    nav a:hover, nav a:focus-visible { background: rgba(255,255,255,.15); }
+    .menu-btn {
+      display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; padding: 6px 10px;
+    }
+
+    /* ===== Startbereich ===== */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(7,42,102,.92), rgba(11,61,145,.80)),
+        repeating-linear-gradient(45deg, #0b3d91 0 20px, #0d4aa8 20px 40px);
+      color: #fff;
+      padding: 96px 0 88px;
+    }
+    .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; margin: 0 0 16px; max-width: 16ch; }
+    .hero p { font-size: 19px; max-width: 56ch; opacity: .92; margin: 0 0 28px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: 16px; border: 2px solid transparent;
+    }
+    .btn-accent { background: var(--accent); color: #1b1f24; }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+    /* ===== Abschnitte ===== */
+    section { padding: 72px 0; }
+    section.alt { background: var(--surface); }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(26px, 3.2vw, 36px); margin: 0 0 6px; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column; gap: 8px;
+    }
+    section.alt .card { background: var(--bg); }
+    .card h3 { margin: 0; font-size: 19px; }
+    .card .meta { color: var(--muted); font-size: 14px; margin: 0; }
+    .card p { margin: 0; }
+    .tag {
+      align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+      background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 999px;
+    }
+    .team-icon {
+      width: 44px; height: 44px; border-radius: 10px; background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+
+    /* ===== Trainingszeiten ===== */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: #fff; font-weight: 600; font-size: 15px; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td { background: #fafbfc; }
+
+    /* ===== Mitmachen ===== */
+    .cta {
+      background: var(--accent); color: #1b1f24; border-radius: var(--radius);
+      padding: 40px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    .cta h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 32px); }
+    .cta p { margin: 0; max-width: 60ch; }
+    .btn-dark { background: var(--primary-dark); color: #fff; }
+    .btn-dark:hover { background: var(--primary); }
+
+    /* ===== Kontakt ===== */
+    .contact dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+    .contact dt { color: var(--muted); }
+    .contact dd { margin: 0; }
+
+    /* ===== Fußzeile ===== */
+    footer { background: #11161d; color: #c6ccd4; padding: 36px 0; font-size: 14px; }
+    footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #fff; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 18px; flex-wrap: wrap; }
+
+    /* ===== Handy-Ansicht ===== */
+    @media (max-width: 860px) {
+      .menu-btn { display: block; }
+      nav ul {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--primary-dark); flex-direction: column; padding: 8px 12px 16px;
+      }
+      nav ul.open { display: flex; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 56px 0; }
+      .cta { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#start" aria-label="Zur Startseite">
+        <!-- Ersetze dieses Feld durch das Vereinslogo, z. B. <img src="logo.png" alt="Logo MTV Rheinwacht Dinslaken" width="40" height="40"> -->
+        <div class="logo" aria-hidden="true">MTV</div>
+        <span>MTV Rheinwacht Dinslaken<small>Abteilung Handball</small></span>
+      </a>
+      <nav aria-label="Hauptmenü">
+        <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">☰</button>
+        <ul id="menu">
+          <li><a href="#news">Aktuelles</a></li>
+          <li><a href="#teams">Mannschaften</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#spielplan">Spielplan</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="start">
+
+    <!-- Startbereich -->
+    <div class="hero">
+      <div class="container">
+        <p class="eyebrow">Handball in Dinslaken</p>
+        <h1>Willkommen bei der Handballabteilung</h1>
+        <p>Vom ersten Ballkontakt bei den Minis bis zu den Senioren: Bei uns spielen Kinder, Jugendliche und Erwachsene gemeinsam Handball. Komm vorbei und mach mit!</p>
+        <div class="btns">
+          <a class="btn btn-accent" href="#mitmachen">Probetraining</a>
+          <a class="btn btn-ghost" href="#spielplan">Zum Spielplan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aktuelles -->
+    <section id="news">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aktuelles</h2>
+          <p>Neuigkeiten, Spielberichte und Termine aus der Abteilung.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="tag">Spielbericht</span>
+            <h3><span class="ph">Überschrift des Berichts</span></h3>
+            <p class="meta"><span class="ph">TT.MM.JJJJ</span></p>
+            <p><span class="ph">Kurzer Text zum letzten Spiel, z. B. Gegner, Ergebnis und Torschützen.</span></p>
+          </article>
+          <article class="card">
+            <span class="tag">Termin</span>
+            <h3><span class="ph">Name der Veranstaltung</span></h3>
+            <p class="meta"><span class="ph">TT.MM.JJJJ, Uhrzeit</span></p>
+            <p><span class="ph">Beschreibung, z. B. Saisoneröffnung, Turnier oder Mitgliederversammlung.</span></p>
+          </article>
+          <article class="card">
+            <span class="tag">Verein</span>
+            <h3><span class="ph">Überschrift der Meldung</span></h3>
+            <p class="meta"><span class="ph">TT.MM.JJJJ</span></p>
+            <p><span class="ph">Text der Meldung, z. B. neue Trainer, Sponsoren oder Ehrungen.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mannschaften -->
+    <section id="teams" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Unsere Mannschaften</h2>
+          <p>Passe die Liste an die Teams an, die es in der Abteilung wirklich gibt.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">H</div>
+            <h3>Herren</h3>
+            <p class="meta">Liga: <span class="ph">Liga eintragen</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">D</div>
+            <h3>Damen</h3>
+            <p class="meta">Liga: <span class="ph">Liga eintragen</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">A</div>
+            <h3>A-Jugend</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">B</div>
+            <h3>B-Jugend</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">C</div>
+            <h3>C-Jugend</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">D</div>
+            <h3>D-Jugend</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">E</div>
+            <h3>E-Jugend</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+          <div class="card">
+            <div class="team-icon" aria-hidden="true">M</div>
+            <h3>Minis</h3>
+            <p class="meta">Jahrgänge: <span class="ph">JJJJ–JJJJ</span></p>
+            <p class="meta">Trainer: <span class="ph">Name</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trainingszeiten -->
+    <section id="training">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trainingszeiten</h2>
+          <p>Halle: <span class="ph">Name der Sporthalle, Straße Hausnummer, 46535 Dinslaken</span></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mannschaft</th><th>Tag</th><th>Uhrzeit</th><th>Halle</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Herren</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>Damen</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>A-Jugend</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>B-Jugend</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>C-Jugend</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>D-Jugend</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>E-Jugend</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+              <tr><td>Minis</td><td><span class="ph">Wochentag</span></td><td><span class="ph">00:00–00:00</span></td><td><span class="ph">Halle</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spielplan -->
+    <section id="spielplan" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Spielplan &amp; Tabellen</h2>
+          <p>Alle Spiele, Ergebnisse und Tabellen unserer Mannschaften.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Nächstes Heimspiel</h3>
+            <p class="meta"><span class="ph">TT.MM.JJJJ, Uhrzeit</span></p>
+            <p><span class="ph">MTV Rheinwacht Dinslaken – Gegner</span></p>
+          </div>
+          <div class="card">
+            <h3>Letztes Ergebnis</h3>
+            <p class="meta"><span class="ph">TT.MM.JJJJ</span></p>
+            <p><span class="ph">Heim – Gast  00:00</span></p>
+          </div>
+          <div class="card">
+            <h3>Alle Spiele</h3>
+            <p>Den vollständigen Spielplan findest du beim Handballverband.</p>
+            <!-- Trage hier den Link zum Spielplan des Vereins ein -->
+            <a class="btn btn-dark" href="#" style="align-self:flex-start">Zum Spielplan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mitmachen -->
+    <section id="mitmachen">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Lust auf Handball?</h2>
+            <p>Egal ob Anfänger oder erfahrener Spieler: Komm einfach zu einem kostenlosen Probetraining. Melde dich vorher kurz bei uns, dann sagen wir dir, wann und wo deine Altersklasse trainiert.</p>
+          </div>
+          <a class="btn btn-dark" href="#kontakt">Jetzt melden</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kontakt</h2>
+          <p>Fragen zu Training, Mitgliedschaft oder Spielen? Schreib uns.</p>
+        </div>
+        <div class="grid grid-3 contact">
+          <div class="card">
+            <h3>Abteilungsleitung</h3>
+            <dl>
+              <dt>Name</dt><dd><span class="ph">Vorname Nachname</span></dd>
+              <dt>E-Mail</dt><dd><span class="ph">E-Mail-Adresse</span></dd>
+              <dt>Telefon</dt><dd><span class="ph">Telefonnummer</span></dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h3>Jugendleitung</h3>
+            <dl>
+              <dt>Name</dt><dd><span class="ph">Vorname Nachname</span></dd>
+              <dt>E-Mail</dt><dd><span class="ph">E-Mail-Adresse</span></dd>
+              <dt>Telefon</dt><dd><span class="ph">Telefonnummer</span></dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h3>Hauptverein</h3>
+            <p>MTV Rheinwacht Dinslaken</p>
+            <p><span class="ph">Geschäftsstelle, Straße Hausnummer</span><br>46535 Dinslaken</p>
+            <p><span class="ph">Link zur Website des Hauptvereins</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container row">
+      <p>© <span id="year"></span> MTV Rheinwacht Dinslaken – Abteilung Handball</p>
+      <ul>
+        <!-- Impressum und Datenschutzerklärung sind in Deutschland Pflicht -->
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const btn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
