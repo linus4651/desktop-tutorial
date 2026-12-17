@@ -8,9 +8,9 @@
   <style>
     /* ===== Vereinsfarben: hier anpassen ===== */
     :root {
-      --primary: #0b3d91;      /* Hauptfarbe */
-      --primary-dark: #072a66;
-      --accent: #f2b705;       /* Akzentfarbe */
+      --primary: #c8102e;      /* Hauptfarbe */
+      --primary-dark: #8f0b20;
+      --accent: #ffffff;       /* Akzentfarbe */
       --bg: #f6f7f9;
       --surface: #ffffff;
       --text: #1b1f24;
@@ -71,8 +71,8 @@
     /* ===== Startbereich ===== */
     .hero {
       background:
-        linear-gradient(135deg, rgba(7,42,102,.92), rgba(11,61,145,.80)),
-        repeating-linear-gradient(45deg, #0b3d91 0 20px, #0d4aa8 20px 40px);
+        linear-gradient(135deg, rgba(143,11,32,.94), rgba(200,16,46,.82)),
+        repeating-linear-gradient(45deg, #c8102e 0 20px, #d4203d 20px 40px);
       color: #fff;
       padding: 96px 0 88px;
     }
@@ -84,7 +84,7 @@
       display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none;
       font-weight: 700; font-size: 16px; border: 2px solid transparent;
     }
-    .btn-accent { background: var(--accent); color: #1b1f24; }
+    .btn-accent { background: var(--accent); color: var(--primary-dark); }
     .btn-accent:hover { filter: brightness(1.06); }
     .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
     .btn-ghost:hover { background: rgba(255,255,255,.12); }
@@ -127,7 +127,7 @@
 
     /* ===== Mitmachen ===== */
     .cta {
-      background: var(--accent); color: #1b1f24; border-radius: var(--radius);
+      background: var(--primary); color: #fff; border-radius: var(--radius);
       padding: 40px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
     }
     .cta h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 32px); }
@@ -350,7 +350,7 @@
             <h2>Lust auf Handball?</h2>
             <p>Egal ob Anfänger oder erfahrener Spieler: Komm einfach zu einem kostenlosen Probetraining. Melde dich vorher kurz bei uns, dann sagen wir dir, wann und wo deine Altersklasse trainiert.</p>
           </div>
-          <a class="btn btn-dark" href="#kontakt">Jetzt melden</a>
+          <a class="btn btn-accent" href="#kontakt">Jetzt melden</a>
         </div>
       </div>
     </section>
