@@ -11,5 +11,6 @@ Hallo, das ist meine erste Änderung!
 Wer deutlich größer ist (mindestens 20 % mehr Sprit), überfährt kleinere Autos und schluckt ihren Sprit. Kleine Autos sind dafür schneller.
 
 - Maus oder Finger: lenken
-- Klick, Leertaste oder gelber Knopf: Turbo (verbrennt Benzin)
+- Leertaste oder blauer Knopf: Teilen (ab 36 Litern). Die Hälften fahren 10 Sekunden als Motorräder, dann werden sie wieder Autos und fahren zusammen
+- Klick, W, Shift oder gelber Knopf: Turbo (verbrennt Benzin)
 - Pfeiltasten / A und D: lenken per Tastatur
