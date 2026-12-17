@@ -5,11 +5,11 @@ This is your README. READMEs are where you can communicate what your project is 
 Write your name on line 6, save it, and then head back to GitHub Desktop.
 Hallo, das ist meine erste Änderung!
 
-## Leuchtaal – ein Tiefsee-Spiel
+## Tankzug – ein Auto-Spiel
 
-Öffne `leuchtaal/index.html` im Browser. Du steuerst einen leuchtenden Aal, frisst Plankton und wirst länger.
-Wer mit dem Kopf gegen einen anderen Aal oder das Riff am Rand schwimmt, zerfällt zu Futter.
+Öffne `tankzug/index.html` im Browser. Du fährst ein Auto, sammelst Benzinkanister und hängst dir dabei immer mehr Tankanhänger an.
+Wer mit der Front gegen einen anderen Tankzug oder die Reifenmauer am Rand fährt, verliert seine ganze Ladung.
 
 - Maus oder Finger: lenken
-- Klick, Leertaste oder gelber Knopf: Turbo (kostet Länge)
+- Klick, Leertaste oder gelber Knopf: Turbo (verbrennt Benzin)
 - Pfeiltasten / A und D: lenken per Tastatur
