@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linus Mertens</title>
+  <meta name="description" content="Persönliche Website von Linus Mertens">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">LM</a>
+    <nav>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#interessen">Interessen</a>
+      <a href="#werdegang">Werdegang</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="avatar" aria-hidden="true">LM</div>
+      <p class="eyebrow">Hallo, ich bin</p>
+      <h1>Linus Mertens</h1>
+      <!-- TODO: Ersetze den Untertitel durch einen Satz, der dich beschreibt -->
+      <p class="tagline">Neugierig, kreativ und immer dabei, etwas Neues zu lernen.</p>
+      <a class="button" href="#kontakt">Schreib mir</a>
+    </section>
+
+    <!-- ÜBER MICH -->
+    <section id="ueber-mich" class="section">
+      <h2>Über mich</h2>
+      <!-- TODO: Erzähle hier ein bisschen über dich -->
+      <p>
+        Willkommen auf meiner persönlichen Website! Hier erfährst du, wer ich bin,
+        was mich begeistert und woran ich gerade arbeite.
+      </p>
+      <p>
+        Ich komme aus <strong>[Ort]</strong> und beschäftige mich gerade vor allem mit
+        <strong>[Thema / Ausbildung / Beruf]</strong>. In meiner Freizeit findest du mich
+        meistens <strong>[Hobby]</strong>.
+      </p>
+      <ul class="facts">
+        <li><span>📍</span> Wohnort: [Ort]</li>
+        <li><span>🎓</span> Ausbildung: [Schule / Studium]</li>
+        <li><span>💼</span> Tätigkeit: [Beruf / Rolle]</li>
+        <li><span>🗣️</span> Sprachen: Deutsch, Englisch</li>
+      </ul>
+    </section>
+
+    <!-- INTERESSEN -->
+    <section id="interessen" class="section">
+      <h2>Was mich begeistert</h2>
+      <!-- TODO: Passe die Karten an deine Interessen an -->
+      <div class="cards">
+        <article class="card">
+          <div class="icon">💻</div>
+          <h3>Technik</h3>
+          <p>Ich probiere gern neue Tools aus und lerne gerade, mit Git und GitHub zu arbeiten.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎵</div>
+          <h3>Musik</h3>
+          <p>[Welche Musik hörst oder machst du?]</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚽</div>
+          <h3>Sport</h3>
+          <p>[Welchen Sport treibst du?]</p>
+        </article>
+        <article class="card">
+          <div class="icon">📚</div>
+          <h3>Lesen</h3>
+          <p>[Lieblingsbuch oder -genre]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WERDEGANG -->
+    <section id="werdegang" class="section">
+      <h2>Werdegang</h2>
+      <!-- TODO: Trage hier deine Stationen ein -->
+      <ol class="timeline">
+        <li>
+          <time>2026</time>
+          <h3>Meine erste Website</h3>
+          <p>Mit GitHub eine eigene Website gebaut – genau diese hier.</p>
+        </li>
+        <li>
+          <time>[Jahr]</time>
+          <h3>[Station]</h3>
+          <p>[Kurze Beschreibung]</p>
+        </li>
+        <li>
+          <time>[Jahr]</time>
+          <h3>[Station]</h3>
+          <p>[Kurze Beschreibung]</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJEKTE -->
+    <section id="projekte" class="section">
+      <h2>Projekte</h2>
+      <div class="cards">
+        <article class="card project">
+          <h3>Persönliche Website</h3>
+          <p>Diese Seite – gebaut mit HTML und CSS, versioniert mit Git.</p>
+          <a href="https://github.com/linus4651/desktop-tutorial">Code ansehen →</a>
+        </article>
+        <article class="card project">
+          <h3>[Projektname]</h3>
+          <p>[Worum geht es in dem Projekt?]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="section contact">
+      <h2>Kontakt</h2>
+      <p>Du möchtest mit mir in Kontakt treten? Ich freue mich über deine Nachricht!</p>
+      <div class="links">
+        <!-- TODO: Eigene E-Mail-Adresse eintragen, falls gewünscht -->
+        <a class="button" href="mailto:deine@email.de">E-Mail</a>
+        <a class="button ghost" href="https://github.com/linus4651">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Linus Mertens</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
