@@ -5,10 +5,10 @@ This is your README. READMEs are where you can communicate what your project is 
 Write your name on line 6, save it, and then head back to GitHub Desktop.
 Hallo, das ist meine erste Änderung!
 
-## Tankzug – ein Auto-Spiel
+## Spritfresser – ein Auto-Spiel wie agar.io
 
-Öffne `tankzug/index.html` im Browser. Du fährst ein Auto, sammelst Benzinkanister und hängst dir dabei immer mehr Tankanhänger an.
-Wer mit der Front gegen einen anderen Tankzug oder die Reifenmauer am Rand fährt, verliert seine ganze Ladung.
+Öffne `spritfresser/index.html` im Browser. Du fährst ein Auto und sammelst Benzinkanister. Mit jedem Liter wird dein Auto größer.
+Wer deutlich größer ist (mindestens 20 % mehr Sprit), überfährt kleinere Autos und schluckt ihren Sprit. Kleine Autos sind dafür schneller.
 
 - Maus oder Finger: lenken
 - Klick, Leertaste oder gelber Knopf: Turbo (verbrennt Benzin)
