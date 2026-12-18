@@ -162,6 +162,17 @@ const SKINS=[
     roof:(c,L,Wd,e,rx,rw,rh)=>{
       const ps=rw*.95/12,x0=rx-ps*6,y0=-ps*2;
       DWI.forEach((row,j)=>{for(let i=0;i<12;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=ch==='W'?'#fff':'#0a0a0a';c.fillRect(x0+i*ps,y0+j*ps,ps+.3,ps+.3)}})}},
+  {id:'67',n:'6 7',p:67,b:'#ffd23f',m:'#1a1a1a',
+    deco:(c,L,Wd,e)=>{
+      const w=Math.sin(t*.18+(e?e.id:0))*Wd*.06;
+      c.fillStyle='#1a1a1a';c.fillRect(-L/2,-Wd/2,L,Wd*.09);c.fillRect(-L/2,Wd*.41,L,Wd*.09);
+      fitText(c,'6',L*.39,-Wd*.2+w,L*.2,Wd*.42,'#1a1a1a','Fredoka,system-ui,sans-serif');
+      fitText(c,'7',L*.39,Wd*.2-w,L*.2,Wd*.42,'#1a1a1a','Fredoka,system-ui,sans-serif');
+      fitText(c,'67',-L*.37,0,Wd*.7,L*.16,'#1a1a1a','Fredoka,system-ui,sans-serif',-Math.PI/2)},
+    roof:(c,L,Wd,e,rx,rw,rh)=>{
+      const w=Math.sin(t*.18+(e?e.id:0))*rh*.1;
+      fitText(c,'6',rx-rw*.2,-w,rw*.4,rh*.55,'#ffd23f','Fredoka,system-ui,sans-serif');
+      fitText(c,'7',rx+rw*.2,w,rw*.4,rh*.55,'#ffd23f','Fredoka,system-ui,sans-serif')}},
   {id:'fine',n:'Alles in Ordnung',p:80,b:'#3a1c12',m:'#5a2c1a',
     deco:(c,L,Wd,e)=>{
       const k=e?e.id:0;
