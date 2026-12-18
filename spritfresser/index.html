@@ -64,8 +64,23 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-of
 #boost.on{transform:translateY(3px);box-shadow:0 2px 0 #b88f10,0 0 0 10px rgba(255,210,63,.3)}
 #split{display:none;position:absolute;left:calc(max(20px,env(safe-area-inset-left)) + 104px);bottom:max(24px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;pointer-events:auto;font:inherit;font-size:16px;font-weight:600;color:#fff;background:#2f78e6;border:0;box-shadow:0 5px 0 #1d4fa6;touch-action:none}
 #split:active{transform:translateY(3px);box-shadow:0 2px 0 #1d4fa6}
-@media(pointer:coarse){#boost,#split{display:block}}
-@media(max-width:600px){#board{min-width:136px;font-size:13px;padding:8px 10px 6px}#lb li:nth-child(n+6){display:none}#lb li.me{display:flex}#mm{width:96px;height:96px}#stats{gap:14px}#stats b{font-size:22px}}
+#shoot{display:none;position:absolute;left:max(20px,env(safe-area-inset-left));bottom:calc(max(24px,env(safe-area-inset-bottom)) + 104px);width:72px;height:72px;border-radius:50%;pointer-events:auto;font:inherit;font-size:15px;font-weight:600;color:#fff;background:#e2392c;border:0;box-shadow:0 5px 0 #a8231a;touch-action:none}
+#shoot.on{transform:translateY(3px);box-shadow:0 2px 0 #a8231a}
+@media(pointer:coarse){#boost,#split,#shoot{display:block}}
+#chatBtn{position:absolute;left:max(16px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 62px);pointer-events:auto;font:inherit;font-size:14px;color:var(--ink);background:rgba(12,15,17,.65);border:1px solid var(--line);border-radius:12px;padding:5px 12px;cursor:pointer}
+#chat{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:min(400px,calc(100% - 190px))}
+@media(pointer:coarse){#chat{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 190px);width:min(400px,calc(100% - 32px))}}
+#log{list-style:none;margin:0 0 6px;padding:0;font-size:14px;line-height:1.4;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#log li{padding:2px 9px;border-radius:9px;background:rgba(12,15,17,.55);margin-top:3px;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity .6s}
+#log li.old{opacity:0}
+#chat.open #log li.old{opacity:1}
+#log b{font-weight:600}
+#log .sys{color:#9fd3ff}
+#log .ok{color:#8ef0a8}
+#log .err{color:#ff9a8f}
+#log .me b{color:var(--acc)}
+#chatIn{pointer-events:auto;margin:0;font-size:15px;padding:8px 12px;background:rgba(12,15,17,.85)}
+@media(max-width:600px){#board{min-width:136px;font-size:13px;padding:8px 10px 6px}#lb li:nth-child(n+6){display:none}#lb li.me{display:flex}#mm{width:96px;height:96px}#stats{gap:14px}#stats b{font-size:22px}#stats>div:nth-child(2){display:none}}
 </style>
 </head>
 <body>
@@ -82,6 +97,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-of
   <canvas id="mm" width="264" height="264" aria-label="Minikarte"></canvas>
   <button id="boost" type="button">Turbo</button>
   <button id="split" type="button">Teilen</button>
+  <button id="shoot" type="button">Schuss</button>
+  <button id="chatBtn" type="button">💬 Chat</button>
+  <div id="chat"><ol id="log" aria-live="polite"></ol><input id="chatIn" maxlength="80" autocomplete="off" placeholder="Nachricht oder /hilfe" aria-label="Chat-Nachricht oder Befehl" hidden></div>
 </div>
 
 <section id="menu" class="panel">
@@ -93,7 +111,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-of
   <div id="skins" role="group" aria-label="Skin wählen oder freischalten"></div>
   <p id="shopMsg" aria-live="polite"></p>
   <button id="go" class="go" type="button">Losfahren</button>
-  <p class="keys"><b>Maus</b> lenkt, <b>Leertaste</b> teilt dein Auto in zwei (ab 36 Litern), <b>Klick</b> oder <b>W</b> gibt Turbo. Die Hälften fahren dann zehn Sekunden lang als Motorräder, danach werden sie wieder zu Autos und fahren zusammen. Am Handy lenkt dein <b>Finger</b>, dazu gibt es Knöpfe für Turbo und Teilen.</p>
+  <p class="keys"><b>Maus</b> lenkt, <b>Leertaste</b> teilt dein Auto in zwei (ab 36 Litern), <b>Klick</b> oder <b>W</b> gibt Turbo, <b>Rechtsklick</b> oder <b>F</b> schießt: Getroffene werden kurz langsamer, jeder Schuss kostet dich aber Sprit. <b>Enter</b> öffnet den Chat, <b>/hilfe</b> zeigt die Befehle. Die Hälften fahren dann zehn Sekunden lang als Motorräder, danach werden sie wieder zu Autos und fahren zusammen. Am Handy lenkt dein <b>Finger</b>, dazu gibt es Knöpfe für Turbo, Teilen und Schuss.</p>
   <p id="best" hidden></p>
 </section>
 
@@ -313,6 +331,10 @@ const MAXP=8,MINSPLIT=36;
 
 /* ---------- coins: lie on the lot, only you can pick them up ---------- */
 const COINN=35;
+/* shots: cost fuel, slow whoever they hit for a moment */
+const SHOT={cost:2.5,pct:.012,cd:15,spd:19,life:40,slow:150,min:20};
+let bullets=[],botTarget=BOTS;
+const cheats={god:false,inf:false,fast:false};
 let coins=[],pops=[],runCoins=0;
 function seedCoin(){const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(WR-60);coins.push({x:Math.cos(a)*d,y:Math.sin(a)*d,ph:rnd(0,TAU),got:false})}
 function gainCoin(c){
@@ -347,14 +369,14 @@ function makePiece(o,x,y,ang,score){
   const R=radius(score),p={id:uid++,o,x,y,ang,steer:0,score,R,dr:R,vx:0,vy:0,mergeAt:0,boosting:false,drop:0,alive:true};
   cars.push(p);o.ps.push(p);return p}
 function makeOwner(name,skin,bot,score){
-  const o={id:uid++,name,skin,bot,kills:0,peak:score,alive:true,ps:[],tx:0,ty:0,boost:false,skill:rnd(0,1),splitCd:0};
+  const o={id:uid++,name,skin,bot,kills:0,peak:score,alive:true,ps:[],tx:0,ty:0,boost:false,skill:bot?rnd(0,.75):1,splitCd:0,shotAt:0};
   const sp=spawnPoint(),ang=Math.atan2(-sp[1],-sp[0])+rnd(-1.2,1.2);
   o.tx=sp[0]+Math.cos(ang)*300;o.ty=sp[1]+Math.sin(ang)*300;
   makePiece(o,sp[0],sp[1],ang,score);owners.push(o);return o}
 function makeBot(){
   const used=new Set(owners.filter(o=>o.alive).map(o=>o.name)),free=NAMES.filter(n=>!used.has(n));
   const r=Math.random();
-  return makeOwner(pick(free.length?free:NAMES),pick(SKINS),true,r<.12?rnd(600,1400):r<.4?rnd(120,450):rnd(15,90))}
+  return makeOwner(pick(free.length?free:NAMES),pick(SKINS),true,r<.08?rnd(400,950):r<.35?rnd(100,320):rnd(15,80))}
 
 /* split every piece that is big enough into two halves; the new half shoots toward the target */
 function split(o){
@@ -375,12 +397,14 @@ function step(p){
   const tr=.06+.08*Math.min(1,25/(R+5));
   let d=p.want-p.ang;d=Math.atan2(Math.sin(d),Math.cos(d));p.ang+=clamp(d,-tr,tr);p.steer=clamp(d*2,-.5,.5);
   p.boosting=o.boost&&p.score>15;
-  const v=speed(R)*(p.boosting?1.8:1);
+  const v=speed(R)*(p.boosting?1.8:1)*(p.slowT>t?.5:1)*(o===player&&cheats.fast?1.5:1);
   p.x+=Math.cos(p.ang)*v+p.vx;p.y+=Math.sin(p.ang)*v+p.vy;p.vx*=.9;p.vy*=.9;
   const dc=Math.hypot(p.x,p.y),lim=WR-R*.7;
   if(dc>lim){p.x*=lim/dc;p.y*=lim/dc}
-  if(p.boosting){
+  if(p.boosting&&!(o===player&&cheats.inf)){
     p.score-=.12+p.score*.0007;
+  }
+  if(p.boosting){
     if(++p.drop>=6){p.drop=0;addFood(p.x-Math.cos(p.ang)*R*1.3+rnd(-5,5),p.y-Math.sin(p.ang)*R*1.3+rnd(-5,5),.6,null,false)}}
   if(p.score>150)p.score-=p.score*.00004}
 
@@ -406,13 +430,28 @@ function think(o){
     if(v>best){best=v;ba=a}}
   o.tx=P.x+Math.cos(ba)*400;o.ty=P.y+Math.sin(ba)*400;
   const near=thr.some(([,g])=>g<130),hunt=prey.some(([,g])=>g<120);
-  o.boost=P.score>40&&(near||hunt&&Math.random()<.3+o.skill*.5);
+  o.boost=P.score>40&&(near&&Math.random()<.75||hunt&&Math.random()<.2+o.skill*.4);
   // split to catch a fleeing car that a half could still swallow, if nothing big is near
   if(--o.splitCd<=0&&!thr.some(([,g])=>g<R*3+200)&&o.ps.length<4){
     for(const[pa,gap,q]of prey){
       let da=pa-P.ang;da=Math.atan2(Math.sin(da),Math.cos(da));
-      if(P.score/2>=q.score*1.25&&gap<R*1.5+140&&Math.abs(da)<.3&&Math.random()<.25+o.skill*.5){
-        o.tx=q.x;o.ty=q.y;split(o);o.splitCd=rnd(120,300);break}}}}
+      if(P.score/2>=q.score*1.25&&gap<R*1.5+140&&Math.abs(da)<.3&&Math.random()<.15+o.skill*.4){
+        o.tx=q.x;o.ty=q.y;split(o);o.splitCd=rnd(120,300);break}}}
+  if(t>=o.shotAt&&P.score>70){
+    for(const[pa,gap]of prey){
+      let da=pa-P.ang;da=Math.atan2(Math.sin(da),Math.cos(da));
+      if(gap>60&&gap<380&&Math.abs(da)<.35&&Math.random()<.1+o.skill*.1){shoot(o,pa);o.shotAt=t+rnd(240,480);break}}}}
+
+function shoot(o,a){
+  const P=biggest(o);if(!P||t<o.shotAt&&!o.bot)return;
+  const free=o===player&&cheats.inf;
+  if(!free&&P.score<SHOT.min)return;
+  if(!free)P.score-=SHOT.cost+P.score*SHOT.pct;
+  if(!o.bot)o.shotAt=t+SHOT.cd;
+  if(a===undefined)a=Math.atan2(o.ty-P.y,o.tx-P.x);
+  const ca=Math.cos(a),sa=Math.sin(a),sp=speed(P.R)*(P.boosting?1.8:1);
+  bullets.push({x:P.x+ca*P.R*1.1,y:P.y+sa*P.R*1.1,vx:ca*(SHOT.spd+sp),vy:sa*(SHOT.spd+sp),l:SHOT.life,o});
+  for(let i=0;i<5;i++){const b=a+rnd(-.5,.5),v=rnd(1,4);sparks.push({x:P.x+ca*P.R*1.1,y:P.y+sa*P.R*1.1,vx:Math.cos(b)*v,vy:Math.sin(b)*v,l:rnd(8,16)})}}
 
 /* ---------- getting run over ---------- */
 function eat(big,small){
@@ -422,30 +461,39 @@ function eat(big,small){
   for(let i=0;i<14;i++){const a=rnd(0,TAU),s=rnd(1.5,6);sparks.push({x:small.x,y:small.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(18,40)})}
   if(v.ps.length)return;
   v.alive=false;big.o.kills++;
+  if(big.o===player)say(`Du hast <b>${esc(v.name)}</b> überfahren.`,'ok');
   if(v===player){
+    say(`<b>${esc(big.o.name)}</b> hat dich überfahren.`,'err');closeChat();
     mode='dead';deathT=0;
     const pk=Math.floor(v.peak),rec=pk>save.best;if(rec)save.best=pk;
     const bonus=Math.floor(pk/40)+v.kills*3;save.coins+=bonus;persist();
     $('coinsWon').lastChild.textContent=`+${runCoins+bonus} Münzen (${runCoins} eingesammelt, ${bonus} Bonus)`;
     $('why').textContent=`${big.o.name} hat dich überfahren und deinen Sprit geschluckt.`;
     $('oLen').textContent=pk;$('oKill').textContent=v.kills;$('oBest').textContent=save.best;$('rec').hidden=!rec}
-  else if(v.bot)respawn.push(t+rnd(60,240))}
+  else if(v.bot&&botsAlive()+respawn.length<botTarget)respawn.push(t+rnd(60,240))}
+const botsAlive=()=>owners.filter(o=>o.bot&&o.alive).length;
 
 /* ---------- input ---------- */
 const mouse={x:0,y:0,on:false};let pB=false,kB=false,bB=false,kT=0;
 const wantSplit=()=>{if(mode==='play'&&player&&player.alive)split(player)};
 cv.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true});
-cv.addEventListener('pointerdown',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;if(e.pointerType==='mouse')pB=true});
-addEventListener('pointerup',e=>{if(e.pointerType==='mouse')pB=false});
+let sB=false,kS=false,tS=false;
+cv.addEventListener('pointerdown',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;if(e.pointerType==='mouse'){if(e.button===2)sB=true;else pB=true}if(chatOpen())closeChat()});
+addEventListener('pointerup',e=>{if(e.pointerType==='mouse'){if(e.button===2)sB=false;else pB=false}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 const bb=$('boost');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();bB=true;bb.classList.add('on');try{bb.setPointerCapture(e.pointerId)}catch(x){}});
 for(const ev of['pointerup','pointercancel','lostpointercapture'])bb.addEventListener(ev,()=>{bB=false;bb.classList.remove('on')});
 $('split').addEventListener('pointerdown',e=>{e.preventDefault();wantSplit()});
+const sh=$('shoot');
+sh.addEventListener('pointerdown',e=>{e.preventDefault();tS=true;sh.classList.add('on');try{sh.setPointerCapture(e.pointerId)}catch(x){}});
+for(const ev of['pointerup','pointercancel','lostpointercapture'])sh.addEventListener(ev,()=>{tS=false;sh.classList.remove('on')});
 addEventListener('keydown',e=>{
   const c=e.code;
   if(c==='Enter'&&mode!=='play'&&(e.target===document.body||e.target.id==='nm')){play();return}
-  if(e.target.id==='nm')return;
+  if(e.target.tagName==='INPUT')return;
+  if(mode==='play'&&(c==='Enter'||c==='NumpadEnter'||e.key==='/')){e.preventDefault();openChat(c==='Enter'||c==='NumpadEnter'?'':'/');return}
+  if(c==='KeyF'){kS=true;if(mode==='play')e.preventDefault()}
   if(c==='Space'){if(mode==='play'){e.preventDefault();if(!e.repeat)wantSplit()}}
   if(c==='KeyW'||c==='ArrowUp'||c==='ShiftLeft'||c==='ShiftRight'){kB=true;if(mode==='play')e.preventDefault()}
   if(c==='ArrowLeft'||c==='KeyA')kT=-1;
@@ -453,8 +501,60 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{
   const c=e.code;
   if(c==='KeyW'||c==='ArrowUp'||c==='ShiftLeft'||c==='ShiftRight')kB=false;
+  if(c==='KeyF')kS=false;
   if((c==='ArrowLeft'||c==='KeyA')&&kT<0||(c==='ArrowRight'||c==='KeyD')&&kT>0)kT=0});
-addEventListener('blur',()=>{pB=kB=bB=false;kT=0});
+addEventListener('blur',()=>{pB=kB=bB=sB=kS=tS=false;kT=0});
+
+/* ---------- chat with cheat commands ---------- */
+const logEl=$('log'),chatIn=$('chatIn');
+let msgs=[],botReplies=[];
+function say(html,cls){
+  const li=document.createElement('li');if(cls)li.className=cls;li.innerHTML=html;logEl.appendChild(li);
+  msgs.push({li,at:t});while(msgs.length>8)msgs.shift().li.remove()}
+const sys=(m,c)=>say(m,c||'sys');
+function botSay(o,m){say(`<b style="color:${o.skin.b}">${esc(o.name)}:</b> ${esc(m)}`)}
+const chatOpen=()=>!chatIn.hidden;
+function openChat(pre){
+  if(mode!=='play')return;$('chat').classList.add('open');chatIn.hidden=false;chatIn.value=pre||'';chatIn.focus();pB=kB=bB=sB=kS=tS=false;kT=0}
+function closeChat(){chatIn.hidden=true;chatIn.value='';$('chat').classList.remove('open');if(document.activeElement===chatIn)chatIn.blur()}
+function chatTick(){
+  for(const m of msgs)m.li.classList.toggle('old',t-m.at>600);
+  botReplies=botReplies.filter(r=>{if(r.at>t)return true;const o=owners.find(x=>x.bot&&x.alive&&x!==r.not);if(o)botSay(o,r.m);return false})}
+const REPLIES=['gg','lol','bruh','wer bist du?','💀','6 7','komm doch her','nice','hab mehr Sprit als du','ich hol dich gleich','hupe hupe','wow','STONKS','alles in Ordnung','ok boomer','ich bin ein Bot, glaub ich'];
+chatIn.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();closeChat();return}
+  if(e.key!=='Enter')return;e.preventDefault();
+  const v=chatIn.value.trim();closeChat();if(!v)return;
+  if(v[0]==='/')command(v);
+  else{say(`<b>${esc(save.name||'Fahrer')}:</b> ${esc(v)}`,'me');if(Math.random()<.45)botReplies.push({at:t+rnd(40,130),m:pick(REPLIES)})}});
+$('chatBtn').addEventListener('click',()=>chatOpen()?closeChat():openChat(''));
+const onoff=b=>b?'an':'aus';
+function command(line){
+  const [c0,...a]=line.slice(1).trim().split(/\s+/),c=(c0||'').toLowerCase(),n=parseInt(a[0],10),alive=player&&player.alive;
+  say(`<b>&gt;</b> ${esc(line)}`,'me');
+  switch(c){
+    case 'hilfe':case 'help':case '?':
+      sys('<b>Befehle:</b> /muenzen [Anzahl] · /sprit [Liter] · /gott · /unendlich · /schnell · /skins · /bots [Anzahl] · /leeren');
+      sys('/gott: dich kann niemand überfahren · /unendlich: Turbo und Schüsse kosten keinen Sprit · /schnell: 50 % schneller');break;
+    case 'muenzen':case 'münzen':case 'coins':case 'geld':{
+      const k=clamp(isNaN(n)?100:n,1,100000);save.coins+=k;persist();ui();sys(`+${k} Münzen. Du hast jetzt ${save.coins}.`,'ok');break}
+    case 'sprit':case 'fuel':case 'liter':{
+      if(!alive){sys('Erst losfahren, dann tanken.','err');break}
+      const k=clamp(isNaN(n)?100:n,1,20000);biggest(player).score+=k;sys(`+${k} Liter in deinen Tank.`,'ok');break}
+    case 'gott':case 'god':cheats.god=!cheats.god;sys(`Gott-Modus ${onoff(cheats.god)}.`,'ok');break;
+    case 'unendlich':case 'inf':cheats.inf=!cheats.inf;sys(`Unendlich Sprit für Turbo und Schüsse ${onoff(cheats.inf)}.`,'ok');break;
+    case 'schnell':case 'speed':cheats.fast=!cheats.fast;sys(`Schnell-Modus ${onoff(cheats.fast)}.`,'ok');break;
+    case 'skins':save.owned=SKINS.map(s=>s.id);persist();sys('Alle Skins freigeschaltet. Wähle sie im Menü aus.','ok');break;
+    case 'bots':{
+      if(isNaN(n)){sys(`Gerade fahren ${botsAlive()} Bots. Ändern mit /bots 0 bis /bots 40.`);break}
+      botTarget=clamp(n,0,40);respawn=[];
+      let extra=botsAlive()-botTarget;
+      for(const o of [...owners].filter(o=>o.bot&&o.alive).sort((x,y)=>total(x)-total(y))){if(extra--<=0)break;o.alive=false;for(const q of o.ps)q.alive=false}
+      while(botsAlive()<botTarget)makeBot();
+      sys(`Jetzt fahren ${botTarget} Bots.`,'ok');break}
+    case 'leeren':case 'clear':for(const m of msgs)m.li.remove();msgs=[];break;
+    default:sys(`Den Befehl /${esc(c)} gibt es nicht. Tipp /hilfe.`,'err')}}
 
 /* ---------- menu ---------- */
 const sk=$('skins');
@@ -489,8 +589,8 @@ function play(){
   if(player&&player.alive){player.alive=false;for(const p of player.ps)p.alive=false}
   player=makeOwner(save.name,SKINS[save.skin],false,20);runCoins=0;
   const c=center(player);cam.x=c[0];cam.y=c[1];mouse.on=false;
-  mode='play';$('menu').hidden=$('over').hidden=true;$('hud').hidden=false;pB=kB=bB=false;ui()}
-function toMenu(){mode='menu';player=null;$('over').hidden=$('hud').hidden=true;$('menu').hidden=false;showBest();refreshShop();shopMsg('');$('nm').focus()}
+  mode='play';$('menu').hidden=$('over').hidden=true;$('hud').hidden=false;pB=kB=bB=sB=kS=tS=false;ui()}
+function toMenu(){closeChat();mode='menu';player=null;$('over').hidden=$('hud').hidden=true;$('menu').hidden=false;showBest();refreshShop();shopMsg('');$('nm').focus()}
 $('go').addEventListener('click',play);$('again').addEventListener('click',play);$('tomenu').addEventListener('click',toMenu);
 
 /* ---------- simulation ---------- */
@@ -501,8 +601,9 @@ function update(){
     if(kT){const a=P.ang+kT*.7;o.tx=c[0]+Math.cos(a)*400;o.ty=c[1]+Math.sin(a)*400;mouse.on=false}
     else if(mouse.on){o.tx=cam.x+(mouse.x-W/2)/cam.z;o.ty=cam.y+(mouse.y-H/2)/cam.z}
     else{o.tx=P.x+Math.cos(P.ang)*400;o.ty=P.y+Math.sin(P.ang)*400}
-    o.boost=pB||kB||bB}
-  for(const o of owners)if(o.bot&&o.alive&&(t+o.id)%4===0)think(o);
+    o.boost=pB||kB||bB;
+    if(sB||kS||tS)shoot(o)}
+  for(const o of owners)if(o.bot&&o.alive&&(t+o.id)%6===0)think(o);
   for(const p of cars)if(p.alive)step(p);
 
   for(const a of fGrid)a.length=0;
@@ -520,7 +621,7 @@ function update(){
         if(d<big.R*.75){big.score+=small.score;small.alive=false;a.o.ps=a.o.ps.filter(p=>p!==small)}
         continue}
       if(Math.hypot(a.vx,a.vy)>3||Math.hypot(b.vx,b.vy)>3)continue}
-    else if(canEat(big,small)){if(d<big.R-small.R*.35)eat(big,small);continue}
+    else if(canEat(big,small)&&!(small.o===player&&cheats.god)){if(d<big.R-small.R*.35)eat(big,small);continue}
     const ov=(a.R+b.R)*(a.o===b.o?1:.82)-d;
     if(ov>0){dx/=d;dy/=d;const wa=b.score/(a.score+b.score),k=a.o===b.o?.5:1;a.x-=dx*ov*wa*k;a.y-=dy*ov*wa*k;b.x+=dx*ov*(1-wa)*k;b.y+=dy*ov*(1-wa)*k}}
 
@@ -538,6 +639,17 @@ function update(){
   while(coins.length<COINN)seedCoin();
   for(let i=pops.length-1;i>=0;i--)if(--pops[i].l<=0)pops.splice(i,1);
 
+  for(const b of bullets){
+    b.x+=b.vx;b.y+=b.vy;if(--b.l<=0||b.x*b.x+b.y*b.y>WR*WR){b.l=0;continue}
+    for(const p of cars){
+      if(!p.alive||p.o===b.o)continue;const dx=p.x-b.x,dy=p.y-b.y,r=p.R+10;
+      if(dx*dx+dy*dy<r*r){
+        b.l=0;if(!(p.o===player&&cheats.god))p.slowT=t+SHOT.slow;
+        p.vx+=b.vx*.04;p.vy+=b.vy*.04;
+        for(let i=0;i<10;i++){const a=rnd(0,TAU),v=rnd(1,4.5);sparks.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(10,22)})}
+        if(b.o===player&&p.o.bot&&!p.o.hitMsg){p.o.hitMsg=1;if(Math.random()<.25)botSay(p.o,pick(['au!','hey!!','lass das','bruh','nicht cool','😡']))}
+        break}}}
+  bullets=bullets.filter(b=>b.l>0);
   for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vx*=.93;s.vy*=.93;if(--s.l<=0)sparks.splice(i,1)}
   food=food.filter(f=>!f.dead);
   cars=cars.filter(p=>p.alive);
@@ -546,7 +658,8 @@ function update(){
   let nat=0;for(const f of food)if(f.nat)nat++;
   for(let k=0;k<8&&nat<FOODN;k++,nat++)seedFood();
   if(food.length>4000)food.splice(0,food.length-4000);
-  respawn=respawn.filter(at=>{if(at<=t){makeBot();return false}return true});
+  respawn=respawn.filter(at=>{if(at<=t){if(botsAlive()<botTarget)makeBot();return false}return true});
+  chatTick();
   if(mode==='dead'&&++deathT===65)$('over').hidden=false,$('hud').hidden=true,$('again').focus();
   if(t%10===0&&mode==='play')ui()}
 
@@ -707,9 +820,21 @@ function draw(){
   for(const c of vc)drawCoin(c);
   const vis=cars.filter(e=>e.alive&&e.x+e.R*2>x0&&e.x-e.R*2<x1&&e.y+e.R*2>y0&&e.y-e.R*2<y1).sort((a,b)=>a.score-b.score);
   for(const e of vis)drawCar(e,z);
+  for(const e of vis)if(e.slowT>t){
+    const k=Math.min(1,(e.slowT-t)/30),R=e.dr;ctx.globalAlpha=k;
+    for(let i=0;i<3;i++){const a=t*.12+i*TAU/3;ctx.fillStyle=i%2?'#9fd3ff':'#ffd23f';ctx.beginPath();ctx.arc(e.x+Math.cos(a)*R*1.2,e.y+Math.sin(a)*R*.5-R*1.15,Math.max(5,R*.16),0,TAU);ctx.fill()}
+    if(t%5===0)sparks.push({x:e.x-Math.cos(e.ang)*R*1.2,y:e.y-Math.sin(e.ang)*R*1.2,vx:rnd(-.5,.5),vy:rnd(-.5,.5),l:14,smoke:true});
+    ctx.globalAlpha=1}
+  ctx.lineCap='round';
+  for(const b of bullets){
+    const tail=2.2;ctx.strokeStyle='rgba(255,170,60,.55)';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(b.x-b.vx*tail,b.y-b.vy*tail);ctx.lineTo(b.x,b.y);ctx.stroke();
+    ctx.strokeStyle='#fff3c4';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(b.x-b.vx*.9,b.y-b.vy*.9);ctx.lineTo(b.x,b.y);ctx.stroke()}
   ctx.globalCompositeOperation='lighter';const sg=glow('#ffb347');
   const gg=glow('#ffe066');
-  for(const s of sparks){const q=6+s.l*.6;ctx.drawImage(s.gold?gg:sg,s.x-q/2,s.y-q/2,q,q)}
+  for(const s of sparks){if(s.smoke)continue;const q=6+s.l*.6;ctx.drawImage(s.gold?gg:sg,s.x-q/2,s.y-q/2,q,q)}
+  ctx.globalCompositeOperation='source-over';
+  for(const s of sparks)if(s.smoke){ctx.fillStyle=`rgba(150,160,170,${s.l/40})`;ctx.beginPath();ctx.arc(s.x,s.y,22-s.l,0,TAU);ctx.fill()}
+  ctx.globalCompositeOperation='lighter';
   ctx.globalCompositeOperation='source-over';
   const fs=Math.max(18,15/z);ctx.font=`700 ${fs}px Fredoka,system-ui,sans-serif`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=fs*.2;
   for(const p of pops){const k=p.l/50;ctx.globalAlpha=Math.min(1,k*2);const y=p.y-(1-k)*50;
