@@ -245,6 +245,23 @@ const SKINS=[
       c.strokeStyle='#f4f1ea';c.lineWidth=r*.28;c.beginPath();c.arc(rx,r*1.05,r*.45,0,Math.PI);c.stroke();
       c.fillStyle='#f4f1ea';c.beginPath();c.arc(rx,0,r,0,TAU);c.fill();
       c.fillStyle='#6b3d1f';c.beginPath();c.arc(rx,0,r*.72,0,TAU);c.fill()}},
+  {id:'kuebra',n:'Kübra',p:90,b:'#141518',m:'#0b0c0e',
+    deco:(c,L,Wd)=>{
+      const g=c.createLinearGradient(0,-Wd/2,0,Wd/2);g.addColorStop(0,'#3a3e45');g.addColorStop(.22,'#16181c');g.addColorStop(.7,'#0f1013');g.addColorStop(1,'#26292e');
+      c.fillStyle=g;c.fillRect(-L/2,-Wd/2,L,Wd);
+      c.fillStyle='rgba(220,228,236,.55)';c.fillRect(-L*.36,-Wd*.46,L*.7,Wd*.025);c.fillRect(-L*.36,Wd*.435,L*.7,Wd*.025);
+      c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.ellipse(L*.36,-Wd*.12,L*.09,Wd*.06,-.2,0,TAU);c.fill();
+      // number plates on both bumpers
+      for(const[x,rot]of[[L*.47,Math.PI/2],[-L*.47,-Math.PI/2]]){
+        c.save();c.translate(x,0);c.rotate(rot);
+        c.fillStyle='#f4f4ef';rr(-Wd*.3,-L*.03,Wd*.6,L*.06,L*.01);c.fill();
+        c.strokeStyle='#1a1a1a';c.lineWidth=Math.max(.6,L*.006);c.stroke();
+        c.restore();fitText(c,'KÜBRA',x,0,Wd*.5,L*.045,'#111',"'Arial Black',Arial,sans-serif",rot)}},
+    roof:(c,L,Wd,e,rx,rw,rh)=>{
+      const px=rx+rw*.08,pw=rw*.82,ph=rh*.42;
+      c.fillStyle='#f4f4ef';rr(px-pw/2,-ph/2,pw,ph,ph*.12);c.fill();
+      c.strokeStyle='#111';c.lineWidth=ph*.07;rr(px-pw/2+ph*.07,-ph/2+ph*.07,pw-ph*.14,ph-ph*.14,ph*.08);c.stroke();
+      fitText(c,'KÜBRA',px,0,pw*.84,ph*.62,'#111',"'Arial Black',Arial,sans-serif")}},
   {id:'skull',n:'Skull',p:100,b:'#151515',m:'#262626',
     deco:(c,L,Wd)=>{
       c.fillStyle='#e9e6dc';
@@ -321,6 +338,8 @@ const NAMES=['Plätzchen-Paul','Glühwein-Gabi','Lebkuchen-Lena','Schneeflocke',
 
 /* ---------- update notes for players, newest first: add an entry with every update ---------- */
 const UPDATES=[
+  {v:'1.6',d:'22.12.2026',items:[
+    'Neuer Skin: Kübra, ein schwarzer Kleinwagen mit Chromleisten und dem Kennzeichen KÜBRA. Er kostet 90 Münzen.']},
   {v:'1.5',d:'21.12.2026',items:[
     'Frohe Weihnachten: Xmas Spritfresser! Es schneit, der Parkplatz ist verschneit, überall stehen Tannenbäume und am Rand leuchtet eine Lichterkette.',
     'Statt Benzinkanistern liegen jetzt Geschenke voller Sprit herum, und alle Autos tragen eine Weihnachtsmütze.',
